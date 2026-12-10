@@ -3,8 +3,12 @@ __pycache__/
 *.egg-info/
 .eggs/
 build/
+build_test/
 dist/
+dist_test/
+*.spec.bak
 .venv/
+.venv-build/
 venv/
 .env
 

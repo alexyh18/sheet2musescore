@@ -70,6 +70,36 @@ sheet2mxl score.png --skip-omr -o score.musicxml
 
 변환이 끝나면 `.musicxml` 파일을 MuseScore에서 **열기(Open)** 로 바로 불러올 수 있습니다.
 
+## Windows 실행 파일(.exe) 만들기
+
+Python 설치 없이 `sheet2mxl.exe` 하나로 쓰고 싶다면 두 가지 방법이 있습니다.
+
+### 방법 A — 내 Windows PC에서 직접 빌드 (가장 간단)
+
+1. 이 저장소를 내려받습니다.
+2. `build_exe.bat` 파일을 **더블클릭**합니다. (Python 3.10+ 필요)
+3. 빌드가 끝나면 `dist\sheet2mxl.exe` 가 생성됩니다.
+
+```cmd
+dist\sheet2mxl.exe score.png -o score.musicxml
+```
+
+### 방법 B — GitHub Actions 로 자동 빌드 (Windows PC 불필요)
+
+이 저장소에는 Windows용 exe 를 자동으로 빌드하는 워크플로가 포함돼 있습니다
+(`.github/workflows/build-exe.yml`).
+
+- GitHub 저장소의 **Actions** 탭 → **Build Windows exe** → **Run workflow** 를 누르면
+  Windows 러너가 `.exe` 를 빌드해 **Artifacts** 로 올려줍니다. 거기서 내려받으면 됩니다.
+- 버전 태그를 push 하면(`git tag v0.1.0 && git push --tags`) 자동으로 **릴리스**에도 첨부됩니다.
+
+> ⚠️ exe 는 EasyOCR/PyTorch 등을 통째로 담아 **용량이 큽니다(수백 MB 이상)**.
+> 또한 음표 인식에는 여전히 Audiveris 가 PC 에 별도로 설치돼 있어야 합니다.
+> (exe 는 이 Python 프로그램을 번들한 것이고, Audiveris 는 포함하지 않습니다.)
+
+> 참고: `.exe` 는 **Windows 에서만** 빌드/실행됩니다. macOS/Linux 에서는 같은 방식으로
+> `pyinstaller packaging/sheet2mxl.spec` 를 실행하면 해당 OS용 실행 파일이 만들어집니다.
+
 ## 결과물에 대한 기대치
 
 | 요소 | 담당 | 비고 |
