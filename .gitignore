@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# 변환 산출물
+*.musicxml
+*.mxl
+!tests/**/*.musicxml
+
+# OS/에디터
+.DS_Store
+.idea/
+.vscode/
+
+# EasyOCR 모델 캐시
+.EasyOCR/

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheet2musescore"
+version = "0.1.0"
+description = "악보 이미지/PDF를 MuseScore용 MusicXML로 변환 (음표·코드·가사 인식)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "pdf2image>=1.16",
+    "easyocr>=1.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sheet2mxl = "sheet2mxl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sheet2mxl*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
